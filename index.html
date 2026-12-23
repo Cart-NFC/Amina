@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا أمينة! | Happy Birthday Amina</title>
+    <!-- خط عربي عصري وأنيق من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات عامة وتنسيق الألوان */
+        :root {
+            --primary: #ff4d79;
+            --secondary: #ff85a2;
+            --gold: #ffd166;
+            --bg-dark: #140f2d;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --text-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #2e1a47, #140f2d 60%, #0b081b);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية القصاصات الورقية (Confetti Canvas) */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* كرات إضاءة خلفية ناعمة */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.45;
+            animation: floatOrb 8s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: -50px;
+            right: -50px;
+        }
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: #6c63ff;
+            bottom: -100px;
+            left: -50px;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+
+        /* شاشة الدخول (المفاجأة) */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #241438, #0f0a1e);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #intro-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .gift-box {
+            font-size: 90px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 77, 121, 0.6));
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .intro-text {
+            margin-top: 25px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff85a2, #ffd166);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .open-btn {
+            margin-top: 25px;
+            padding: 14px 36px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), #ff758f);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 77, 121, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 77, 121, 0.6);
+        }
+
+        /* المحتوى الرئيسي */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease 0.3s;
+        }
+
+        .container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* البطاقة الزجاجية (Glassmorphism Card) */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(255, 209, 102, 0.15);
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            color: var(--gold);
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        h1.main-title {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ffffff, #ff85a2, #ffd166);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+        }
+
+        /* كعكة عيد الميلاد التفاعلية (CSS Cake) */
+        .cake-wrapper {
+            margin: 30px auto 10px;
+            position: relative;
+            width: 180px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+        }
+
+        .candle {
+            width: 14px;
+            height: 45px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--primary) 5px, var(--primary) 10px);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .flame {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 24px;
+            background: radial-gradient(ellipse at bottom, #fff 10%, #ffd166 50%, #ff5722 90%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 15px #ffd166, 0 0 30px #ff5722;
+            animation: flicker 0.15s infinite alternate;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .flame.blown {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+        }
+
+        .cake-top {
+            width: 130px;
+            height: 35px;
+            background: #ff85a2;
+            border-radius: 10px 10px 0 0;
+            border-bottom: 6px solid #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cake-bottom {
+            width: 170px;
+            height: 50px;
+            background: #ff4d79;
+            border-radius: 10px 10px 6px 6px;
+            box-shadow: 0 8px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cake-hint {
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-top: 10px;
+        }
+
+        /* رسالة التهنئة المكتوبة تلقائياً */
+        .message-box {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            border-right: 4px solid var(--primary);
+            text-align: right;
+            line-height: 1.9;
+            font-size: 1.1rem;
+            min-height: 130px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--gold);
+            vertical-align: middle;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* شبكة البطاقات (الأمنيات) */
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .wish-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary);
+        }
+
+        .wish-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .wish-card h3 {
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .wish-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* أزرار التفاعل */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .btn-action {
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-action:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* بالونات عائمة */
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            font-size: 2.5rem;
+            animation: floatUp linear infinite;
+            z-index: -1;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية مضيئة -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- كانفاس القصاصات الاحتفالية -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- شاشة البداية / المفاجأة -->
+    <div id="intro-screen">
+        <div class="gift-box" onclick="startCelebration()">🎁</div>
+        <h2 class="intro-text">هناك مفاجأة صغيرة لكِ يا أمينة!</h2>
+        <button class="open-btn" onclick="startCelebration()">افتحي الهدية ✨</button>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container" id="main-content">
+        <div class="glass-card">
+            <span class="badge">🎉 يوم مميز لشخصية مميزة 🎉</span>
+            <h1 class="main-title">عيد ميلاد سعيد يا أمينة!</h1>
+            <p class="subtitle">Happy Birthday Amina • كل عام وأنتِ بخير وتألق</p>
+
+            <!-- كعكة تفاعلية -->
+            <div class="cake-wrapper" onclick="blowCandle()" title="اضغطي لإطفاء الشمعة!">
+                <div class="candle">
+                    <div class="flame" id="candle-flame"></div>
+                </div>
+                <div class="cake-top"></div>
+                <div class="cake-bottom"></div>
+            </div>
+            <p class="cake-hint" id="cake-status">اضغطي على الكعكة وتمنّي أمنية لإطفاء الشمعة 🕯️</p>
+
+            <!-- رسالة التهنئة -->
+            <div class="message-box">
+                <span id="typed-message"></span><span class="cursor"></span>
+            </div>
+
+            <!-- أزرار تفاعلية -->
+            <div class="actions">
+                <button class="btn-action" onclick="launchConfetti(150)">🎊 إطلاق الاحتفالات</button>
+                <button class="btn-action" onclick="relightCandle()">🕯️ إعادة إشعال الشمعة</button>
+            </div>
+        </div>
+
+        <!-- بطاقات الأمنيات -->
+        <div class="wishes-grid">
+            <div class="wish-card">
+                <div class="wish-icon">✨</div>
+                <h3>نجاح وتألق</h3>
+                <p>أتمنى لكِ عاماً مليئاً بالإنجازات والنجاح في كل خطوة تخطينها نحو أحلامك.</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">💖</div>
+                <h3>سعادة دائمة</h3>
+                <p>عسى أن تبقى الابتسامة لا تفارق وجهك، وأن يمتلئ قلبك بالفرح والسكينة.</p>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🌟</div>
+                <h3>صحة وعافية</h3>
+                <p>كل عام وأنتِ بألف خير وصحة، وتحيط بكِ المحبة من كل من حولك.</p>
+            </div>
+        </div>
+
+        <footer>
+            صُممت هذه الصفحة بكل حب وتقدير بمناسبة عيد ميلاد أمينة (Amina) 🎂
+        </footer>
+    </div>
+
+    <script>
+        // النص الذي سيُكتب تلقائياً
+        const messageText = `إلى أمينة العزيزة،\nفي هذا اليوم المميز، أردت أن أقول لكِ: كل عام وأنتِ بألف خير! \nأتمنى لكِ سنة جديدة مليئة بالضحكات، الذكريات الجميلة، والنجاحات الكبيرة. دمتِ دائماً مصدر بهجة وإلهام، وعيد ميلاد سعيد يا أمينة! 🌸🎂`;
+        let charIndex = 0;
+
+        // دالة بدء الاحتفال عند فتح الهدية
+        function startCelebration() {
+            const intro = document.getElementById('intro-screen');
+            const main = document.getElementById('main-content');
+            
+            intro.classList.add('hidden');
+            main.classList.add('visible');
+
+            // إطلاق قصاصات الورق والبالونات
+            launchConfetti(180);
+            createBalloons();
+
+            // بدء كتابة الرسالة بعد ثانية
+            setTimeout(typeWriter, 800);
+        }
+
+        // تأثير الكتابة التلقائية (Typewriter)
+        function typeWriter() {
+            const target = document.getElementById('typed-message');
+            if (charIndex < messageText.length) {
+                const char = messageText.charAt(charIndex);
+                target.innerHTML += char === '\n' ? '<br>' : char;
+                charIndex++;
+                setTimeout(typeWriter, 45);
+            }
+        }
+
+        // إطفاء الشمعة وإعادة إشعالها
+        function blowCandle() {
+            const flame = document.getElementById('candle-flame');
+            const status = document.getElementById('cake-status');
+            if (!flame.classList.contains('blown')) {
+                flame.classList.add('blown');
+                status.textContent = '✨ يا رب تتحقق كل أمنياتك الجميلة يا أمينة! ✨';
+                launchConfetti(200);
+            }
+        }
+
+        function relightCandle() {
+            const flame = document.getElementById('candle-flame');
+            const status = document.getElementById('cake-status');
+            flame.classList.remove('blown');
+            status.textContent = 'اضغطي على الكعكة وتمنّي أمنية لإطفاء الشمعة 🕯️';
+        }
+
+        // توليد بالونات عائمة في الخلفية
+        function createBalloons() {
+            const emojis = ['🎈', '🎈', '✨', '💖', '🎉'];
+            for (let i = 0; i < 12; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                balloon.style.left = Math.random() * 95 + 'vw';
+                balloon.style.animationDuration = (Math.random() * 6 + 7) + 's';
+                balloon.style.animationDelay = (Math.random() * 4) + 's';
+                document.body.appendChild(balloon);
+            }
+        }
+
+        // نظام القصاصات الاحتفالية (Confetti Engine)
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#ff4d79', '#ffd166', '#ff85a2', '#6c63ff', '#06d6a0', '#ffffff'];
+
+        function launchConfetti(count = 100) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 4 - 2,
+                    angle: Math.random() * 360,
+                    spin: Math.random() * 8 - 4
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.angle += p.spin;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.angle * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+
+                if (p.y > canvas.height + 20) {
+                    particles.splice(index, 1);
+                }
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+    </script>
+</body>
+</html>
